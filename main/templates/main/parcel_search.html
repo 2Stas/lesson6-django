@@ -1,0 +1,27 @@
+{% extends "main/base.html" %}
+
+{% block title %}Пошук посилки | ParcelTrack{% endblock %}
+
+{% block content %}
+    <h1>Відстежити посилку</h1>
+    <section class="card">
+        <form action="{% url 'parcel_search_form' %}" method="get">
+            <input name="parcel_number" value="{{ parcel_number }}" placeholder="Введіть трек-номер" minlength="10" maxlength="16" pattern="[A-Z]{10,16}" aria-label="Трек-номер" required>
+            <button type="submit">Знайти</button>
+        </form>
+    </section>
+    {% if parcel %}
+        <section class="card grid">
+            <div><p class="label">Трек-номер</p><p class="value">{{ parcel.parcel_number }}</p></div>
+            <div><p class="label">Статус</p><p class="value"><span class="status">{{ parcel.status }}</span></p></div>
+            <div><p class="label">Відправник</p><p class="value">{{ parcel.sender_name }}</p></div>
+            <div><p class="label">Отримувач</p><p class="value">{{ parcel.recipient_name }}</p></div>
+            <div><p class="label">Вага</p><p class="value">{{ parcel.weight }} кг</p></div>
+            <div><p class="label">Адреса доставки</p><p class="value">{{ parcel.destination_address }}</p></div>
+        </section>
+    {% elif parcel_number %}
+        <section class="card">
+            <p>Посилку з номером <strong>{{ parcel_number }}</strong> не знайдено.</p>
+        </section>
+    {% endif %}
+{% endblock %}

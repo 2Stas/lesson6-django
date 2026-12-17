@@ -1,0 +1,22 @@
+{% extends "main/base.html" %}
+
+{% block title %}Деталі посилки | ParcelTrack{% endblock %}
+
+{% block content %}
+    {% if parcel %}
+        <h1>Деталі посилки</h1>
+        <section class="card grid">
+            <div><p class="label">Трек-номер</p><p class="value">{{ parcel.parcel_number }}</p></div>
+            <div><p class="label">Статус</p><p class="value"><span class="status">{{ parcel.status }}</span></p></div>
+            <div><p class="label">Відправник</p><p class="value">{{ parcel.sender_name }}</p></div>
+            <div><p class="label">Отримувач</p><p class="value">{{ parcel.recipient_name }}</p></div>
+            <div><p class="label">Вага</p><p class="value">{{ parcel.weight }} кг</p></div>
+            <div><p class="label">Адреса доставки</p><p class="value">{{ parcel.destination_address }}</p></div>
+        </section>
+        <a class="button secondary" href="{% url 'parcel_list' %}">До списку посилок</a>
+    {% else %}
+        <h1>Посилку не знайдено</h1>
+        <p class="muted">Перевірте номер посилки або поверніться до списку.</p>
+        <a class="button" href="{% url 'parcel_list' %}">До списку посилок</a>
+    {% endif %}
+{% endblock %}

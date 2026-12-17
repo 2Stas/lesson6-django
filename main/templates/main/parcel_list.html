@@ -1,0 +1,21 @@
+{% extends "main/base.html" %}
+
+{% block title %}Посилки | ParcelTrack{% endblock %}
+
+{% block content %}
+    <h1>Посилки</h1>
+    <p class="muted">Перелік посилок та їхній поточний статус.</p>
+    <div class="grid">
+        {% for parcel in parcels %}
+            <article class="card">
+                <p class="label">Трек-номер</p>
+                <p class="value"><a href="{% url 'parcel_search' parcel.parcel_number %}">{{ parcel.parcel_number }}</a></p>
+                <p>{{ parcel.sender_name }} → {{ parcel.recipient_name }}</p>
+                <p><span class="status">{{ parcel.status }}</span></p>
+                <a class="button secondary" href="{% url 'parcel_detail' parcel.id %}">Деталі</a>
+            </article>
+        {% empty %}
+            <p>Поки що посилок немає.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "main/base.html" %}
+
+{% block title %}Відстеження посилок | ParcelTrack{% endblock %}
+
+{% block content %}
+    <p class="muted">Просте відстеження доставки</p>
+    <h1>Де ваша посилка?</h1>
+    <p class="muted">Введіть трек-номер, щоб переглянути актуальну інформацію про доставку.</p>
+    <section class="card">
+        <form action="{% url 'parcel_search_form' %}" method="get">
+            <input name="parcel_number" placeholder="Наприклад, ABCDEFGHIJ" minlength="10" maxlength="16" pattern="[A-Z]{10,16}" aria-label="Трек-номер" required>
+            <button type="submit">Знайти посилку</button>
+        </form>
+    </section>
+    <a class="button secondary" href="{% url 'parcel_list' %}">Переглянути всі посилки</a>
+{% endblock %}
